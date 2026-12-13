@@ -159,7 +159,7 @@ private fun FamilyNoteApp() {
                 val newListener = object : ValueEventListener {
                     override fun onCancelled(error: DatabaseError) { syncStatus = "Ошибка синхронизации" }
                     override fun onDataChange(snapshot: DataSnapshot) {
-                        val current = latestNotes.value.associateBy { it.id }.toMutableMap()
+                        val current = latestNotes.associateBy { it.id }.toMutableMap()
                         val toUpload = mutableListOf<Note>()
                         snapshot.children.forEach { child ->
                             val remote = Note.from(child)
