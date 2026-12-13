@@ -105,6 +105,7 @@ private fun FamilyNoteApp() {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("familynote", Context.MODE_PRIVATE) }
     var notes by remember { mutableStateOf(loadNotes(prefs)) }
+    val latestNotes by rememberUpdatedState(notes)
     var tab by remember { mutableIntStateOf(0) }
     var query by remember { mutableStateOf("") }
     var editor by remember { mutableStateOf<Note?>(null) }
@@ -158,7 +159,7 @@ private fun FamilyNoteApp() {
                 val newListener = object : ValueEventListener {
                     override fun onCancelled(error: DatabaseError) { syncStatus = "Ошибка синхронизации" }
                     override fun onDataChange(snapshot: DataSnapshot) {
-                        val current = notes.associateBy { it.id }.toMutableMap()
+                        val current = latestNotes.associateBy { it.id }.toMutableMap()
                         val toUpload = mutableListOf<Note>()
                         snapshot.children.forEach { child ->
                             val remote = Note.from(child)
@@ -210,7 +211,6 @@ private fun FamilyNoteApp() {
                     val code = UUID.randomUUID().toString().replace("-", "")
                     pairCode = code
                     prefs.edit().putString("pairCode", code).apply()
-                    connect()
                 },
                 onConnect = { connect() }
             )
@@ -363,7 +363,7 @@ private fun NoteEditor(
 ) {
     var title by remember(note?.id) { mutableStateOf(note?.title.orEmpty()) }
     var body by remember(note?.id) { mutableStateOf(note?.body.orEmpty()) }
-    var shared by remember(note?.id) { mutableStateOf(note?.shared ?: true) }
+    var shared by remember(note?.id) { mutableStateOf(note?.shared ?: false) }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(if (note == null) "Новая запись" else "Редактирование") },
