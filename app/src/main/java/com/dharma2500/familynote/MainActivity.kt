@@ -12,6 +12,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowBack
@@ -420,7 +421,7 @@ private fun SettingsScreen(
         containerColor = Paper
     ) { padding ->
         Column(
-            Modifier.fillMaxSize().padding(padding).padding(18.dp),
+            Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(18.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Text("Синхронизация Firebase", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
