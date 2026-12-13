@@ -318,6 +318,9 @@ private fun FamilyNoteApp() {
                     )
                     persist(notes.filterNot { it.id == note.id } + note)
                     if (note.shared) push(note)
+                    else if (old?.shared == true) {
+                        push(old.copy(updatedAt = note.updatedAt, deleted = true))
+                    }
                     showEditor = false
                 },
                 onDelete = {
